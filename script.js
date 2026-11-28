@@ -7,8 +7,19 @@ const supabaseClient = supabase.createClient(
     SUPABASE_KEY
 );
 
+// =====================================
+// DASHBOARD STATE
+// =====================================
+
+let currentDashboardSection = "home";
+let isAdmin = false;
+
+// =====================================
 // SWITCH BETWEEN LOGIN AND REGISTRATION
+// =====================================
+
 function showAuth(type) {
+
     document.getElementById("login-form").style.display =
         type === "login" ? "block" : "none";
 
@@ -23,6 +34,7 @@ function showAuth(type) {
 }
 
 // LOGIN AND REGISTRATION SWITCHES
+
 document.getElementById("switchToLogin").addEventListener("click", () => {
     showAuth("login");
 });
@@ -31,8 +43,12 @@ document.getElementById("switchToRegister").addEventListener("click", () => {
     showAuth("register");
 });
 
+// =====================================
 // DISPLAY STUDENT NAME
+// =====================================
+
 function updateStudentName(user) {
+
     const name =
         user?.user_metadata?.full_name ||
         user?.email?.split("@")[0] ||
@@ -42,28 +58,111 @@ function updateStudentName(user) {
         `Welcome back, ${name}!`;
 }
 
+// =====================================
+// DASHBOARD SECTION NAVIGATION
+// =====================================
+
+function showDashboardSection(sectionId) {
+
+    const sections = document.querySelectorAll(
+        "#student-dashboard .dashboard-section"
+    );
+
+    sections.forEach(section => {
+        section.style.display =
+            section.id === sectionId ? "" : "none";
+    });
+
+    document.getElementById("feature-view").style.display = "none";
+
+    const adminPanel = document.getElementById("admin-panel");
+
+    if (adminPanel) {
+        adminPanel.style.display =
+            isAdmin && sectionId === "home" ? "block" : "none";
+    }
+
+    currentDashboardSection = sectionId;
+
+    // Highlight the selected navigation button
+    document.querySelectorAll(".dashboard-nav button").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.section === sectionId
+        );
+
+    });
+}
+
+// DASHBOARD NAVIGATION BUTTONS
+
+document.querySelectorAll(".dashboard-nav button").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const sectionId = this.dataset.section;
+
+        if (!document.getElementById(sectionId)) {
+            console.error("Dashboard section not found:", sectionId);
+            return;
+        }
+
+        showDashboardSection(sectionId);
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+// =====================================
 // SHOW DASHBOARD
+// =====================================
+
 function showDashboard(user) {
+
     document.getElementById("welcome").style.display = "none";
     document.getElementById("student-auth").style.display = "none";
     document.getElementById("student-dashboard").style.display = "block";
 
-    document.getElementById("feature-view").style.display = "none";
-
     updateStudentName(user);
+
+    showDashboardSection("home");
 }
 
+// =====================================
 // SHOW LOGIN PAGE
+// =====================================
+
 function showLoginPage() {
+
     document.getElementById("welcome").style.display = "block";
     document.getElementById("student-auth").style.display = "flex";
     document.getElementById("student-dashboard").style.display = "none";
 
+    document.getElementById("feature-view").style.display = "none";
+
+    const adminPanel = document.getElementById("admin-panel");
+
+    if (adminPanel) {
+        adminPanel.style.display = "none";
+    }
+
+    isAdmin = false;
+
     showAuth("register");
 }
 
+// =====================================
 // STUDENT REGISTRATION
+// =====================================
+
 document.getElementById("register-form").addEventListener("submit", async function(e) {
+
     e.preventDefault();
 
     const name = document.getElementById("student-name").value.trim();
@@ -71,13 +170,16 @@ document.getElementById("register-form").addEventListener("submit", async functi
     const password = document.getElementById("register-password").value;
 
     const { data, error } = await supabaseClient.auth.signUp({
+
         email: email,
         password: password,
+
         options: {
             data: {
                 full_name: name
             }
         }
+
     });
 
     if (error) {
@@ -86,24 +188,38 @@ document.getElementById("register-form").addEventListener("submit", async functi
     }
 
     if (data.session) {
+
         alert("Registration successful! Welcome to Learn with Shama.");
+
+        await checkAdminAccess();
         showDashboard(data.user);
+
     } else {
+
         alert("Registration successful! Please check your email to confirm your account before logging in.");
+
         showAuth("login");
+
     }
+
 });
 
+// =====================================
 // STUDENT LOGIN
+// =====================================
+
 document.getElementById("login-form").addEventListener("submit", async function(e) {
+
     e.preventDefault();
 
     const email = document.getElementById("login-email").value.trim();
     const password = document.getElementById("login-password").value;
 
     const { data, error } = await supabaseClient.auth.signInWithPassword({
+
         email: email,
         password: password
+
     });
 
     if (error) {
@@ -113,12 +229,17 @@ document.getElementById("login-form").addEventListener("submit", async function(
 
     alert("Welcome to Learn with Shama!");
 
+    await checkAdminAccess();
     showDashboard(data.user);
+
 });
 
-
+// =====================================
 // SUBJECT TOPICS
+// =====================================
+
 const subjectTopics = {
+
     "Biology": [
         {
             title: "Introduction to Biology",
@@ -194,43 +315,53 @@ const subjectTopics = {
             content: "The circulatory system transports blood, oxygen, nutrients and waste products around the body."
         }
     ]
+
 };
 
+// =====================================
+// DASHBOARD FEATURE NAVIGATION
+// =====================================
 
- // DASHBOARD FEATURE NAVIGATION
 document.querySelectorAll("[data-feature]").forEach(button => {
 
     button.addEventListener("click", async function() {
 
         const feature = this.dataset.feature;
-        console.log("Selected subject:", feature);
 
-        document.getElementById("student-dashboard")
-            .querySelectorAll(".dashboard-section, .dashboard-welcome, .dashboard-top, .daily-challenge")
-            .forEach(section => {
-                section.style.display = "none";
-            });
-const adminPanel = document.getElementById("admin-panel");
+        console.log("Selected feature:", feature);
 
-if (adminPanel) {
-    adminPanel.style.display = "none";
-    console.log("ADMIN PANEL FOUND AND HIDDEN");
-} else {
-    console.log("ADMIN PANEL NOT FOUND");
-}
+        // Hide dashboard sections
+        document.querySelectorAll(
+            "#student-dashboard .dashboard-section"
+        ).forEach(section => {
+            section.style.display = "none";
+        });
 
-document.getElementById("feature-view").style.display = "block";
-document.getElementById("topic-list").innerHTML = "";
-document.getElementById("topic-content").innerHTML = "";
-document.getElementById("subject-learning-area").style.display = "block";
-document.getElementById("feature-description").textContent = "";
+        // Hide Admin Panel while viewing a feature
+        const adminPanel = document.getElementById("admin-panel");
+
+        if (adminPanel) {
+            adminPanel.style.display = "none";
+        }
+
+        // Display feature view
+        const featureView = document.getElementById("feature-view");
+        const topicList = document.getElementById("topic-list");
+        const topicContent = document.getElementById("topic-content");
+        const learningArea = document.getElementById("subject-learning-area");
+        const description = document.getElementById("feature-description");
+
+        featureView.style.display = "block";
 
         document.getElementById("feature-title").textContent = feature;
 
-        const description = document.getElementById("feature-description");
-        const learningArea = document.getElementById("subject-learning-area");
-        const topicList = document.getElementById("topic-list");
-        const topicContent = document.getElementById("topic-content");
+        topicList.innerHTML = "";
+        topicContent.innerHTML = "";
+        description.textContent = "";
+
+        // =====================================
+        // SUBJECT TOPICS
+        // =====================================
 
         if (subjectTopics[feature]) {
 
@@ -238,7 +369,8 @@ document.getElementById("feature-description").textContent = "";
                 `Welcome to ${feature}. Choose a topic below to begin learning.`;
 
             learningArea.style.display = "block";
-            topicList.innerHTML = "Loading published topics...";
+
+            topicList.textContent = "Loading published topics...";
 
             topicContent.innerHTML = `
                 <h3>Choose a topic to begin</h3>
@@ -251,8 +383,9 @@ document.getElementById("feature-description").textContent = "";
                 .eq("subject", feature)
                 .eq("is_published", true)
                 .order("created_at", { ascending: false });
-            console.log("Selected feature:", feature);
-console.log("Topics returned:", data);
+
+            console.log("Selected subject:", feature);
+            console.log("Topics returned:", data);
 
             if (error) {
 
@@ -300,83 +433,105 @@ console.log("Topics returned:", data);
 
             });
 
-} else if (feature === "Assignments") {
+        }
 
-    learningArea.style.display = "block";
-    description.textContent = "View and complete your assignments.";
-    topicList.textContent = "Loading assignments...";
+        // =====================================
+        // ASSIGNMENTS
+        // =====================================
 
-    const { data, error } = await supabaseClient
-        .from("assignments")
-        .select("id, subject, title, instructions, deadline")
-        .eq("is_published", true)
-        .order("created_at", { ascending: false });
+        else if (feature === "Assignments") {
 
-    if (error) {
-        console.error("Loading assignments:", error);
-        topicList.textContent = "Could not load assignments.";
-        return;
-    }
+            learningArea.style.display = "block";
 
-    topicList.innerHTML = "";
+            description.textContent =
+                "View and complete your assignments.";
 
-    if (!data || data.length === 0) {
-        topicList.textContent = "No published assignments available.";
-        return;
-    }
+            topicList.textContent = "Loading assignments...";
 
-    data.forEach(assignment => {
-        const item = document.createElement("div");
+            const { data, error } = await supabaseClient
+                .from("assignments")
+                .select("id, subject, title, instructions, deadline")
+                .eq("is_published", true)
+                .order("created_at", { ascending: false });
 
-        const heading = document.createElement("h3");
-        heading.textContent = assignment.title;
+            if (error) {
 
-        const subject = document.createElement("p");
-        subject.textContent = "Subject: " + assignment.subject;
+                console.error("Loading assignments:", error);
 
-        const instructions = document.createElement("p");
-        instructions.textContent = assignment.instructions;
+                topicList.textContent =
+                    "Could not load assignments.";
 
-        const deadline = document.createElement("p");
-        deadline.textContent =
-            "Deadline: " + new Date(assignment.deadline).toLocaleString();
+                return;
+            }
 
-        item.appendChild(heading);
-        item.appendChild(subject);
-        item.appendChild(instructions);
-        item.appendChild(deadline);
+            topicList.innerHTML = "";
 
-        topicList.appendChild(item);
-    });
+            if (!data || data.length === 0) {
 
-} else {
+                topicList.textContent =
+                    "No published assignments available.";
 
-    learningArea.style.display = "none";
+                return;
+            }
 
-    description.textContent =
-        `Welcome to ${feature}. We will develop this learning space next.`;
-}
+            data.forEach(assignment => {
+
+                const item = document.createElement("div");
+
+                const heading = document.createElement("h3");
+                heading.textContent = assignment.title;
+
+                const subject = document.createElement("p");
+                subject.textContent = "Subject: " + assignment.subject;
+
+                const instructions = document.createElement("p");
+                instructions.textContent = assignment.instructions;
+
+                const deadline = document.createElement("p");
+
+                deadline.textContent =
+                    "Deadline: " + new Date(assignment.deadline).toLocaleString();
+
+                item.appendChild(heading);
+                item.appendChild(subject);
+                item.appendChild(instructions);
+                item.appendChild(deadline);
+
+                topicList.appendChild(item);
+
+            });
+
+        }
+
+        // =====================================
+        // OTHER FEATURES
+        // =====================================
+
+        else {
+
+            learningArea.style.display = "none";
+
+            description.textContent =
+                `Welcome to ${feature}. We will develop this learning space next.`;
+
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
     });
 
 });
 
+// =====================================
 // BACK TO DASHBOARD
+// =====================================
 
+document.getElementById("backToDashboard").addEventListener("click", function() {
 
-// BACK TO DASHBOARD
-document.getElementById("backToDashboard").addEventListener("click", async function() {
-
-    document.getElementById("feature-view").style.display = "none";
-
-    document.querySelectorAll(
-        ".dashboard-section, .dashboard-welcome, .dashboard-top, .daily-challenge"
-    ).forEach(section => {
-        section.style.display = "";
-    });
-
-    // RESTORE ADMIN PANEL ACCESS
-    await checkAdminAccess();
+    showDashboardSection(currentDashboardSection);
 
     window.scrollTo({
         top: 0,
@@ -385,7 +540,10 @@ document.getElementById("backToDashboard").addEventListener("click", async funct
 
 });
 
+// =====================================
 // STUDENT LOGOUT
+// =====================================
+
 document.getElementById("logoutBtn").addEventListener("click", async function() {
 
     const { error } = await supabaseClient.auth.signOut();
@@ -398,64 +556,95 @@ document.getElementById("logoutBtn").addEventListener("click", async function() 
     alert("You have logged out successfully.");
 
     showLoginPage();
+
 });
 
+// =====================================
 // CHECK EXISTING LOGIN SESSION
+// =====================================
+
 async function checkSession() {
 
     const { data, error } = await supabaseClient.auth.getSession();
 
     if (error) {
+
         console.error("Session error:", error.message);
+
         showLoginPage();
+
         return;
     }
 
     if (data.session) {
+
         await checkAdminAccess();
+
         showDashboard(data.session.user);
+
     } else {
+
         showLoginPage();
+
     }
+
 }
 
+// =====================================
 // LISTEN FOR AUTHENTICATION CHANGES
-supabaseClient.auth.onAuthStateChange(async (event, session) => {
+// =====================================
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
 
     if (event === "SIGNED_OUT" || !session) {
+
         const adminPanel = document.getElementById("admin-panel");
 
         if (adminPanel) {
             adminPanel.style.display = "none";
         }
 
+        isAdmin = false;
+
         showLoginPage();
+
         return;
     }
 
     if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
-        await checkAdminAccess();
-        showDashboard(session.user);
+
+        // Run after the authentication callback completes
+        Promise.resolve().then(async () => {
+
+            await checkAdminAccess();
+
+            showDashboard(session.user);
+
+        });
+
     }
 
 });
 
-// INITIALISE PORTAL
-checkSession();
-
-console.log("Learn with Shama student portal connected!");
-
+// =====================================
 // ADMIN PANEL ACCESS
+// =====================================
+
 async function checkAdminAccess() {
-    const { data: { user } } = await supabaseClient.auth.getUser();
 
     const adminPanel = document.getElementById("admin-panel");
 
     if (!adminPanel) return;
 
     adminPanel.style.display = "none";
+    isAdmin = false;
 
-    if (!user) return;
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        return;
+    }
 
     const { data, error } = await supabaseClient
         .from("user_roles")
@@ -464,23 +653,33 @@ async function checkAdminAccess() {
         .single();
 
     if (error) {
+
         console.error("Admin access check:", error);
+
         return;
     }
 
-if (data && data.role === "admin") {
-    adminPanel.style.display = "block";
-    await loadAdminTopics();
-    await loadAdminAssignments();
-}
+    if (data && data.role === "admin") {
+
+        isAdmin = true;
+
+        // Admin panel is displayed only on Home
+        adminPanel.style.display =
+            currentDashboardSection === "home" ? "block" : "none";
+
+        await loadAdminTopics();
+        await loadAdminAssignments();
+
+    }
 
 }
- 
+
 // =====================================
-// LEARN WITH SHAMA - ADMIN TOPIC SYSTEM
+// ADMIN TOPIC SYSTEM
 // =====================================
 
 // SAVE NEW TOPICS
+
 const topicForm = document.getElementById("add-topic-form");
 
 if (topicForm) {
@@ -490,7 +689,10 @@ if (topicForm) {
         e.preventDefault();
 
         const message = document.getElementById("admin-message");
-        const saveButton = topicForm.querySelector('button[type="submit"]');
+
+        const saveButton = topicForm.querySelector(
+            'button[type="submit"]'
+        );
 
         const subject = document.getElementById("topic-subject").value;
         const title = document.getElementById("topic-title").value.trim();
@@ -498,7 +700,9 @@ if (topicForm) {
         const isPublished = document.getElementById("topic-published").checked;
 
         if (!subject || !title || !content) {
+
             message.textContent = "Please complete all fields.";
+
             return;
         }
 
@@ -517,11 +721,13 @@ if (topicForm) {
             const { error } = await supabaseClient
                 .from("topics")
                 .insert({
+
                     subject: subject,
                     title: title,
                     content: content,
                     is_published: isPublished,
                     created_by: user.id
+
                 });
 
             if (error) {
@@ -538,7 +744,8 @@ if (topicForm) {
 
             console.error("Topic saving error:", error);
 
-            message.textContent = "Could not save topic: " + error.message;
+            message.textContent =
+                "Could not save topic: " + error.message;
 
         } finally {
 
@@ -550,46 +757,61 @@ if (topicForm) {
     });
 
 }
+
 // =====================================
 // SAVE NEW ASSIGNMENTS
 // =====================================
 
-const assignmentForm = document.getElementById("save-assignment");
+const assignmentButton = document.getElementById("save-assignment");
 
-if (assignmentForm) {
+if (assignmentButton) {
 
-    assignmentForm.addEventListener("click", async function(e) {
+    assignmentButton.addEventListener("click", async function(e) {
 
         e.preventDefault();
 
-        const saveButton = assignmentForm;
-        const subject = document.getElementById("assignment-subject").value;
-        const title = document.getElementById("assignment-title").value.trim();
-        const instructions = document.getElementById("assignment-instructions").value.trim();
-        const deadline = document.getElementById("assignment-deadline").value;
-        const isPublished = document.getElementById("assignment-published").checked;
+        const subject =
+            document.getElementById("assignment-subject").value;
+
+        const title =
+            document.getElementById("assignment-title").value.trim();
+
+        const instructions =
+            document.getElementById("assignment-instructions").value.trim();
+
+        const deadline =
+            document.getElementById("assignment-deadline").value;
+
+        const isPublished =
+            document.getElementById("assignment-published").checked;
 
         if (!subject || !title || !instructions || !deadline) {
+
             alert("Please complete all assignment fields.");
+
             return;
         }
 
-        saveButton.disabled = true;
-        saveButton.textContent = "Saving...";
+        assignmentButton.disabled = true;
+        assignmentButton.textContent = "Saving...";
 
         try {
 
             const { error } = await supabaseClient
                 .from("assignments")
                 .insert({
+
                     subject: subject,
                     title: title,
                     instructions: instructions,
                     deadline: deadline,
                     is_published: isPublished
+
                 });
 
-            if (error) throw error;
+            if (error) {
+                throw error;
+            }
 
             alert("Assignment saved successfully!");
 
@@ -604,12 +826,13 @@ if (assignmentForm) {
         } catch (error) {
 
             console.error("Assignment saving error:", error);
+
             alert("Could not save assignment: " + error.message);
 
         } finally {
 
-            saveButton.disabled = false;
-            saveButton.textContent = "Save Assignment";
+            assignmentButton.disabled = false;
+            assignmentButton.textContent = "Save Assignment";
 
         }
 
@@ -617,8 +840,10 @@ if (assignmentForm) {
 
 }
 
-
+// =====================================
 // LOAD EXISTING TOPICS
+// =====================================
+
 async function loadAdminTopics() {
 
     const topicList = document.getElementById("admin-topic-list");
@@ -636,7 +861,8 @@ async function loadAdminTopics() {
 
         console.error("Loading topics error:", error);
 
-        topicList.textContent = "Could not load topics: " + error.message;
+        topicList.textContent =
+            "Could not load topics: " + error.message;
 
         return;
     }
@@ -661,6 +887,7 @@ async function loadAdminTopics() {
         subject.textContent = "Subject: " + topic.subject;
 
         const status = document.createElement("p");
+
         status.textContent = topic.is_published
             ? "Status: Published"
             : "Status: Unpublished";
@@ -674,13 +901,15 @@ async function loadAdminTopics() {
     });
 
 }
+
 // =====================================
 // LOAD EXISTING ASSIGNMENTS
 // =====================================
 
 async function loadAdminAssignments() {
 
-    const assignmentList = document.getElementById("admin-assignment-list");
+    const assignmentList =
+        document.getElementById("admin-assignment-list");
 
     if (!assignmentList) return;
 
@@ -692,15 +921,22 @@ async function loadAdminAssignments() {
         .order("created_at", { ascending: false });
 
     if (error) {
+
         console.error("Loading assignments error:", error);
-        assignmentList.textContent = "Could not load assignments: " + error.message;
+
+        assignmentList.textContent =
+            "Could not load assignments: " + error.message;
+
         return;
     }
 
     assignmentList.innerHTML = "";
 
     if (!data || data.length === 0) {
-        assignmentList.textContent = "No assignments have been saved yet.";
+
+        assignmentList.textContent =
+            "No assignments have been saved yet.";
+
         return;
     }
 
@@ -715,10 +951,12 @@ async function loadAdminAssignments() {
         subject.textContent = "Subject: " + assignment.subject;
 
         const deadline = document.createElement("p");
+
         deadline.textContent =
             "Deadline: " + new Date(assignment.deadline).toLocaleString();
 
         const status = document.createElement("p");
+
         status.textContent = assignment.is_published
             ? "Status: Published"
             : "Status: Unpublished";
@@ -734,6 +972,10 @@ async function loadAdminAssignments() {
 
 }
 
-    // START CHECKING LOGIN SESSION
+// =====================================
+// INITIALISE PORTAL
+// =====================================
+
 checkSession();
 
+console.log("Learn with Shama student portal connected!");
