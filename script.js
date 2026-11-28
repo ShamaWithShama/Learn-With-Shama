@@ -14,13 +14,20 @@ const supabaseClient = supabase.createClient(
 let currentDashboardSection = "home";
 let isAdmin = false;
 
-// Subjects loaded from the Supabase topics table
 const subjectNames = [
     "Biology",
     "Chemistry",
     "Mathematics",
     "Physical Education"
 ];
+
+// DASHBOARD ELEMENTS
+
+const dashboard = document.getElementById("student-dashboard");
+const dashboardTop = document.querySelector(".dashboard-top");
+const dashboardNav = document.querySelector(".dashboard-nav");
+const featureView = document.getElementById("feature-view");
+const adminPanel = document.getElementById("admin-panel");
 
 // =====================================
 // SWITCH BETWEEN LOGIN AND REGISTRATION
@@ -70,19 +77,22 @@ function updateStudentName(user) {
 
 function showDashboardSection(sectionId) {
 
-    const sections = document.querySelectorAll(
+    document.querySelectorAll(
         "#student-dashboard .dashboard-section"
-    );
+    ).forEach(section => {
 
-    sections.forEach(section => {
         section.style.display =
             section.id === sectionId ? "" : "none";
+
     });
 
-    document.getElementById("feature-view").style.display = "none";
+    // Hide feature and admin views
+    featureView.style.display = "none";
+    adminPanel.style.display = "none";
 
-    // Always hide Admin Panel when returning to a student section
-    document.getElementById("admin-panel").style.display = "none";
+    // RESTORE DASHBOARD HEADER AND NAVIGATION
+    dashboardTop.style.display = "";
+    dashboardNav.style.display = "";
 
     currentDashboardSection = sectionId;
 
@@ -129,7 +139,8 @@ function showDashboard(user) {
 
     document.getElementById("welcome").style.display = "none";
     document.getElementById("student-auth").style.display = "none";
-    document.getElementById("student-dashboard").style.display = "block";
+
+    dashboard.style.display = "block";
 
     updateStudentName(user);
 
@@ -144,12 +155,14 @@ function showLoginPage() {
 
     document.getElementById("welcome").style.display = "block";
     document.getElementById("student-auth").style.display = "flex";
-    document.getElementById("student-dashboard").style.display = "none";
+    dashboard.style.display = "none";
 
-    document.getElementById("feature-view").style.display = "none";
-    document.getElementById("admin-panel").style.display = "none";
+    featureView.style.display = "none";
+    adminPanel.style.display = "none";
 
-    // Hide Admin Panel button when logged out
+    dashboardTop.style.display = "";
+    dashboardNav.style.display = "";
+
     document.getElementById("admin-panel-button").style.display = "none";
 
     isAdmin = false;
@@ -247,24 +260,27 @@ document.querySelectorAll("[data-feature]").forEach(button => {
 
         console.log("Selected feature:", feature);
 
-        // Hide dashboard sections
+        // HIDE ALL DASHBOARD SECTIONS
         document.querySelectorAll(
             "#student-dashboard .dashboard-section"
         ).forEach(section => {
             section.style.display = "none";
         });
 
-        // Hide Admin Panel
-        document.getElementById("admin-panel").style.display = "none";
+        // HIDE DASHBOARD TOP AND NAVIGATION
+        dashboardTop.style.display = "none";
+        dashboardNav.style.display = "none";
 
-        // Display feature view
-        const featureView = document.getElementById("feature-view");
+        // HIDE ADMIN PANEL
+        adminPanel.style.display = "none";
+
+        // SHOW FEATURE VIEW
+        featureView.style.display = "block";
+
         const topicList = document.getElementById("topic-list");
         const topicContent = document.getElementById("topic-content");
         const learningArea = document.getElementById("subject-learning-area");
         const description = document.getElementById("feature-description");
-
-        featureView.style.display = "block";
 
         document.getElementById("feature-title").textContent = feature;
 
@@ -438,7 +454,7 @@ document.querySelectorAll("[data-feature]").forEach(button => {
 });
 
 // =====================================
-// BACK TO DASHBOARD FROM FEATURE
+// TAKE ME BACK FROM FEATURE
 // =====================================
 
 document.getElementById("backToDashboard").addEventListener("click", function() {
@@ -462,7 +478,7 @@ document.getElementById("admin-panel-button").addEventListener("click", function
         return;
     }
 
-    // Hide all student dashboard sections
+    // Hide student dashboard sections
     document.querySelectorAll(
         "#student-dashboard .dashboard-section"
     ).forEach(section => {
@@ -470,12 +486,16 @@ document.getElementById("admin-panel-button").addEventListener("click", function
     });
 
     // Hide feature view
-    document.getElementById("feature-view").style.display = "none";
+    featureView.style.display = "none";
 
-    // Show the standalone Admin Panel
-    document.getElementById("admin-panel").style.display = "block";
+    // Keep dashboard top visible for admin controls
+    dashboardTop.style.display = "";
+    dashboardNav.style.display = "none";
 
-    // Remove active state from student navigation
+    // Show standalone Admin Panel
+    adminPanel.style.display = "block";
+
+    // Remove active navigation state
     document.querySelectorAll(".dashboard-nav button").forEach(button => {
         button.classList.remove("active");
     });
@@ -487,7 +507,7 @@ document.getElementById("admin-panel-button").addEventListener("click", function
 
 });
 
-// BACK FROM ADMIN PANEL
+// TAKE ME BACK FROM ADMIN PANEL
 
 document.getElementById("back-from-admin").addEventListener("click", function() {
 
@@ -571,9 +591,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 async function checkAdminAccess() {
 
     const adminButton = document.getElementById("admin-panel-button");
-    const adminPanel = document.getElementById("admin-panel");
 
-    // Hide admin features until access is confirmed
     adminButton.style.display = "none";
     adminPanel.style.display = "none";
 
@@ -603,7 +621,6 @@ async function checkAdminAccess() {
 
         isAdmin = true;
 
-        // Show Admin Panel button only to the admin
         adminButton.style.display = "inline-block";
 
         await loadAdminTopics();
