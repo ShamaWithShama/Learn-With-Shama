@@ -14,6 +14,14 @@ const supabaseClient = supabase.createClient(
 let currentDashboardSection = "home";
 let isAdmin = false;
 
+// Subjects loaded from the Supabase topics table
+const subjectNames = [
+    "Biology",
+    "Chemistry",
+    "Mathematics",
+    "Physical Education"
+];
+
 // =====================================
 // SWITCH BETWEEN LOGIN AND REGISTRATION
 // =====================================
@@ -32,8 +40,6 @@ function showAuth(type) {
     document.getElementById("login-register-link").style.display =
         type === "login" ? "block" : "none";
 }
-
-// LOGIN AND REGISTRATION SWITCHES
 
 document.getElementById("switchToLogin").addEventListener("click", () => {
     showAuth("login");
@@ -75,16 +81,12 @@ function showDashboardSection(sectionId) {
 
     document.getElementById("feature-view").style.display = "none";
 
-    const adminPanel = document.getElementById("admin-panel");
-
-    if (adminPanel) {
-        adminPanel.style.display =
-            isAdmin && sectionId === "home" ? "block" : "none";
-    }
+    // Always hide Admin Panel when returning to a student section
+    document.getElementById("admin-panel").style.display = "none";
 
     currentDashboardSection = sectionId;
 
-    // Highlight the selected navigation button
+    // Highlight selected navigation button
     document.querySelectorAll(".dashboard-nav button").forEach(button => {
 
         button.classList.toggle(
@@ -95,7 +97,7 @@ function showDashboardSection(sectionId) {
     });
 }
 
-// DASHBOARD NAVIGATION BUTTONS
+// STUDENT NAVIGATION BUTTONS
 
 document.querySelectorAll(".dashboard-nav button").forEach(button => {
 
@@ -145,14 +147,13 @@ function showLoginPage() {
     document.getElementById("student-dashboard").style.display = "none";
 
     document.getElementById("feature-view").style.display = "none";
+    document.getElementById("admin-panel").style.display = "none";
 
-    const adminPanel = document.getElementById("admin-panel");
-
-    if (adminPanel) {
-        adminPanel.style.display = "none";
-    }
+    // Hide Admin Panel button when logged out
+    document.getElementById("admin-panel-button").style.display = "none";
 
     isAdmin = false;
+    currentDashboardSection = "home";
 
     showAuth("register");
 }
@@ -235,90 +236,6 @@ document.getElementById("login-form").addEventListener("submit", async function(
 });
 
 // =====================================
-// SUBJECT TOPICS
-// =====================================
-
-const subjectTopics = {
-
-    "Biology": [
-        {
-            title: "Introduction to Biology",
-            content: "Biology is the scientific study of living organisms. It examines their structure, functions, growth, reproduction and interaction with the environment."
-        },
-        {
-            title: "Characteristics of Living Things",
-            content: "Living organisms carry out life processes such as movement, respiration, sensitivity, growth, reproduction, excretion and nutrition."
-        },
-        {
-            title: "Cells",
-            content: "The cell is the basic structural and functional unit of life. Plant and animal cells have structures that perform different functions."
-        },
-        {
-            title: "Nutrition",
-            content: "Nutrition is the process by which organisms obtain and use nutrients for energy, growth and repair."
-        }
-    ],
-
-    "Chemistry": [
-        {
-            title: "Introduction to Chemistry",
-            content: "Chemistry is the study of matter, its properties, composition and the changes it undergoes."
-        },
-        {
-            title: "States of Matter",
-            content: "Matter commonly exists as solids, liquids and gases. These states differ in particle arrangement, movement and energy."
-        },
-        {
-            title: "Elements, Compounds and Mixtures",
-            content: "An element contains one type of atom. A compound contains chemically combined elements, while a mixture contains substances that are not chemically combined."
-        },
-        {
-            title: "Atoms and Molecules",
-            content: "Atoms are the basic units of elements. Molecules consist of two or more atoms chemically bonded together."
-        }
-    ],
-
-    "Mathematics": [
-        {
-            title: "Numbers and Number Operations",
-            content: "Numbers are used for counting, measuring and calculating. The four basic operations are addition, subtraction, multiplication and division."
-        },
-        {
-            title: "Fractions",
-            content: "A fraction represents part of a whole. It consists of a numerator and a denominator."
-        },
-        {
-            title: "Percentages",
-            content: "A percentage is a way of expressing a number as a fraction of 100."
-        },
-        {
-            title: "Algebra",
-            content: "Algebra uses letters and symbols to represent unknown values and mathematical relationships."
-        }
-    ],
-
-    "Physical Education": [
-        {
-            title: "Introduction to Physical Education",
-            content: "Physical Education involves learning about physical activity, movement, fitness, health and the human body."
-        },
-        {
-            title: "Components of Fitness",
-            content: "Health-related fitness includes cardiovascular endurance, muscular strength, muscular endurance, flexibility and body composition."
-        },
-        {
-            title: "The Skeletal System",
-            content: "The skeletal system provides support, protects internal organs, allows movement and produces blood cells."
-        },
-        {
-            title: "The Circulatory System",
-            content: "The circulatory system transports blood, oxygen, nutrients and waste products around the body."
-        }
-    ]
-
-};
-
-// =====================================
 // DASHBOARD FEATURE NAVIGATION
 // =====================================
 
@@ -337,12 +254,8 @@ document.querySelectorAll("[data-feature]").forEach(button => {
             section.style.display = "none";
         });
 
-        // Hide Admin Panel while viewing a feature
-        const adminPanel = document.getElementById("admin-panel");
-
-        if (adminPanel) {
-            adminPanel.style.display = "none";
-        }
+        // Hide Admin Panel
+        document.getElementById("admin-panel").style.display = "none";
 
         // Display feature view
         const featureView = document.getElementById("feature-view");
@@ -358,12 +271,13 @@ document.querySelectorAll("[data-feature]").forEach(button => {
         topicList.innerHTML = "";
         topicContent.innerHTML = "";
         description.textContent = "";
+        learningArea.style.display = "none";
 
         // =====================================
         // SUBJECT TOPICS
         // =====================================
 
-        if (subjectTopics[feature]) {
+        if (subjectNames.includes(feature)) {
 
             description.textContent =
                 `Welcome to ${feature}. Choose a topic below to begin learning.`;
@@ -509,8 +423,6 @@ document.querySelectorAll("[data-feature]").forEach(button => {
 
         else {
 
-            learningArea.style.display = "none";
-
             description.textContent =
                 `Welcome to ${feature}. We will develop this learning space next.`;
 
@@ -526,10 +438,58 @@ document.querySelectorAll("[data-feature]").forEach(button => {
 });
 
 // =====================================
-// BACK TO DASHBOARD
+// BACK TO DASHBOARD FROM FEATURE
 // =====================================
 
 document.getElementById("backToDashboard").addEventListener("click", function() {
+
+    showDashboardSection(currentDashboardSection);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+// =====================================
+// ADMIN PANEL NAVIGATION
+// =====================================
+
+document.getElementById("admin-panel-button").addEventListener("click", function() {
+
+    if (!isAdmin) {
+        return;
+    }
+
+    // Hide all student dashboard sections
+    document.querySelectorAll(
+        "#student-dashboard .dashboard-section"
+    ).forEach(section => {
+        section.style.display = "none";
+    });
+
+    // Hide feature view
+    document.getElementById("feature-view").style.display = "none";
+
+    // Show the standalone Admin Panel
+    document.getElementById("admin-panel").style.display = "block";
+
+    // Remove active state from student navigation
+    document.querySelectorAll(".dashboard-nav button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+// BACK FROM ADMIN PANEL
+
+document.getElementById("back-from-admin").addEventListener("click", function() {
 
     showDashboardSection(currentDashboardSection);
 
@@ -596,31 +556,9 @@ async function checkSession() {
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
 
-    if (event === "SIGNED_OUT" || !session) {
-
-        const adminPanel = document.getElementById("admin-panel");
-
-        if (adminPanel) {
-            adminPanel.style.display = "none";
-        }
-
-        isAdmin = false;
+    if (event === "SIGNED_OUT") {
 
         showLoginPage();
-
-        return;
-    }
-
-    if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
-
-        // Run after the authentication callback completes
-        Promise.resolve().then(async () => {
-
-            await checkAdminAccess();
-
-            showDashboard(session.user);
-
-        });
 
     }
 
@@ -632,11 +570,13 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 
 async function checkAdminAccess() {
 
+    const adminButton = document.getElementById("admin-panel-button");
     const adminPanel = document.getElementById("admin-panel");
 
-    if (!adminPanel) return;
-
+    // Hide admin features until access is confirmed
+    adminButton.style.display = "none";
     adminPanel.style.display = "none";
+
     isAdmin = false;
 
     const { data: { user }, error: userError } =
@@ -650,7 +590,7 @@ async function checkAdminAccess() {
         .from("user_roles")
         .select("role")
         .eq("user_id", user.id)
-        .single();
+        .maybeSingle();
 
     if (error) {
 
@@ -663,9 +603,8 @@ async function checkAdminAccess() {
 
         isAdmin = true;
 
-        // Admin panel is displayed only on Home
-        adminPanel.style.display =
-            currentDashboardSection === "home" ? "block" : "none";
+        // Show Admin Panel button only to the admin
+        adminButton.style.display = "inline-block";
 
         await loadAdminTopics();
         await loadAdminAssignments();
