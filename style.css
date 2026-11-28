@@ -215,6 +215,7 @@ button:hover {
 
 .dashboard-welcome {
     display: flex;
+   flex-direction: row-reverse;
     align-items: center;
     gap: 35px;
     background: var(--cream);
