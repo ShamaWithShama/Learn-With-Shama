@@ -72,17 +72,50 @@ function updateStudentName(user) {
 }
 
 // =====================================
+// DASHBOARD BACK BUTTON
+// =====================================
+
+function createDashboardBackButton(section) {
+
+    let backButton = section.querySelector(".section-home-back");
+
+    if (!backButton) {
+
+        backButton = document.createElement("button");
+
+        backButton.type = "button";
+        backButton.className = "back-btn section-home-back";
+        backButton.textContent = "← Back to Home";
+
+        backButton.addEventListener("click", function() {
+
+            showDashboardSection("home");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+        section.insertBefore(backButton, section.firstChild);
+
+    }
+
+}
+
+// =====================================
 // DASHBOARD SECTION NAVIGATION
 // =====================================
 
 function showDashboardSection(sectionId) {
 
+    // Hide every dashboard section
     document.querySelectorAll(
         "#student-dashboard .dashboard-section"
     ).forEach(section => {
 
-        section.style.display =
-            section.id === sectionId ? "" : "none";
+        section.style.display = "none";
 
     });
 
@@ -90,9 +123,35 @@ function showDashboardSection(sectionId) {
     featureView.style.display = "none";
     adminPanel.style.display = "none";
 
-    // RESTORE DASHBOARD HEADER AND NAVIGATION
-    dashboardTop.style.display = "";
-    dashboardNav.style.display = "";
+    const selectedSection = document.getElementById(sectionId);
+
+    if (!selectedSection) {
+
+        console.error("Dashboard section not found:", sectionId);
+
+        return;
+    }
+
+    // HOME VIEW
+    if (sectionId === "home") {
+
+        dashboardTop.style.display = "";
+        dashboardNav.style.display = "";
+
+    }
+
+    // OTHER DASHBOARD SECTIONS
+    else {
+
+        dashboardTop.style.display = "none";
+        dashboardNav.style.display = "none";
+
+        createDashboardBackButton(selectedSection);
+
+    }
+
+    // Show only the selected section
+    selectedSection.style.display = "";
 
     currentDashboardSection = sectionId;
 
@@ -105,6 +164,7 @@ function showDashboardSection(sectionId) {
         );
 
     });
+
 }
 
 // STUDENT NAVIGATION BUTTONS
@@ -114,11 +174,6 @@ document.querySelectorAll(".dashboard-nav button").forEach(button => {
     button.addEventListener("click", function() {
 
         const sectionId = this.dataset.section;
-
-        if (!document.getElementById(sectionId)) {
-            console.error("Dashboard section not found:", sectionId);
-            return;
-        }
 
         showDashboardSection(sectionId);
 
@@ -145,6 +200,7 @@ function showDashboard(user) {
     updateStudentName(user);
 
     showDashboardSection("home");
+
 }
 
 // =====================================
@@ -155,6 +211,7 @@ function showLoginPage() {
 
     document.getElementById("welcome").style.display = "block";
     document.getElementById("student-auth").style.display = "flex";
+
     dashboard.style.display = "none";
 
     featureView.style.display = "none";
@@ -169,6 +226,7 @@ function showLoginPage() {
     currentDashboardSection = "home";
 
     showAuth("register");
+
 }
 
 // =====================================
@@ -197,7 +255,9 @@ document.getElementById("register-form").addEventListener("submit", async functi
     });
 
     if (error) {
+
         alert(error.message);
+
         return;
     }
 
@@ -206,6 +266,7 @@ document.getElementById("register-form").addEventListener("submit", async functi
         alert("Registration successful! Welcome to Learn with Shama.");
 
         await checkAdminAccess();
+
         showDashboard(data.user);
 
     } else {
@@ -237,13 +298,16 @@ document.getElementById("login-form").addEventListener("submit", async function(
     });
 
     if (error) {
+
         alert(error.message);
+
         return;
     }
 
     alert("Welcome to Learn with Shama!");
 
     await checkAdminAccess();
+
     showDashboard(data.user);
 
 });
@@ -260,21 +324,23 @@ document.querySelectorAll("[data-feature]").forEach(button => {
 
         console.log("Selected feature:", feature);
 
-        // HIDE ALL DASHBOARD SECTIONS
+        // Hide all dashboard sections
         document.querySelectorAll(
             "#student-dashboard .dashboard-section"
         ).forEach(section => {
+
             section.style.display = "none";
+
         });
 
-        // HIDE DASHBOARD TOP AND NAVIGATION
+        // Hide dashboard top and navigation
         dashboardTop.style.display = "none";
         dashboardNav.style.display = "none";
 
-        // HIDE ADMIN PANEL
+        // Hide admin panel
         adminPanel.style.display = "none";
 
-        // SHOW FEATURE VIEW
+        // Show feature view
         featureView.style.display = "block";
 
         const topicList = document.getElementById("topic-list");
@@ -287,6 +353,7 @@ document.querySelectorAll("[data-feature]").forEach(button => {
         topicList.innerHTML = "";
         topicContent.innerHTML = "";
         description.textContent = "";
+
         learningArea.style.display = "none";
 
         // =====================================
@@ -482,7 +549,9 @@ document.getElementById("admin-panel-button").addEventListener("click", function
     document.querySelectorAll(
         "#student-dashboard .dashboard-section"
     ).forEach(section => {
+
         section.style.display = "none";
+
     });
 
     // Hide feature view
@@ -497,7 +566,9 @@ document.getElementById("admin-panel-button").addEventListener("click", function
 
     // Remove active navigation state
     document.querySelectorAll(".dashboard-nav button").forEach(button => {
+
         button.classList.remove("active");
+
     });
 
     window.scrollTo({
@@ -529,7 +600,9 @@ document.getElementById("logoutBtn").addEventListener("click", async function() 
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
+
         alert(error.message);
+
         return;
     }
 
@@ -601,6 +674,7 @@ async function checkAdminAccess() {
         await supabaseClient.auth.getUser();
 
     if (userError || !user) {
+
         return;
     }
 
@@ -671,7 +745,9 @@ if (topicForm) {
                 await supabaseClient.auth.getUser();
 
             if (userError || !user) {
+
                 throw new Error("Please log in again.");
+
             }
 
             const { error } = await supabaseClient
@@ -687,7 +763,9 @@ if (topicForm) {
                 });
 
             if (error) {
+
                 throw error;
+
             }
 
             message.textContent = "Topic saved successfully!";
@@ -766,7 +844,9 @@ if (assignmentButton) {
                 });
 
             if (error) {
+
                 throw error;
+
             }
 
             alert("Assignment saved successfully!");
