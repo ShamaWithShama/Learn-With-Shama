@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- PERMANENT HEADER -->
     <header class="main-header">
         <div class="brand">
             <h2>Learn with Shama</h2>
@@ -169,6 +169,7 @@
 
         <!-- SUBJECTS -->
         <section class="dashboard-section" id="subjects">
+
             <div class="section-heading">
                 <div>
                     <h2>My Subjects</h2>
@@ -177,6 +178,7 @@
             </div>
 
             <div class="subject-grid">
+
                 <button type="button" class="subject-card" data-feature="Biology">
                     <span>🧬</span>
                     <h3>Biology</h3>
@@ -200,11 +202,13 @@
                     <h3>Physical Education</h3>
                     <p>Understand the science of movement.</p>
                 </button>
+
             </div>
         </section>
 
         <!-- LEARNING CENTRE -->
         <section class="dashboard-section" id="learning-centre">
+
             <div class="section-heading">
                 <div>
                     <h2>Learning Centre</h2>
@@ -213,6 +217,7 @@
             </div>
 
             <div class="feature-grid">
+
                 <button type="button" class="feature-card" data-feature="Study Materials">
                     <span>📖</span>
                     <h3>Study Materials</h3>
@@ -236,11 +241,13 @@
                     <h3>Exam Practice</h3>
                     <p>Prepare for JCE and BGCSE examinations.</p>
                 </button>
+
             </div>
         </section>
 
         <!-- ASK SHAMA -->
         <section class="dashboard-section" id="ask-shama">
+
             <div class="section-heading">
                 <div>
                     <h2>Ask Shama</h2>
@@ -259,6 +266,7 @@
 
         <!-- EXPLORE MORE -->
         <section class="dashboard-section" id="explore-more">
+
             <div class="section-heading">
                 <div>
                     <h2>Explore More</h2>
@@ -267,6 +275,7 @@
             </div>
 
             <div class="feature-grid">
+
                 <button type="button" class="feature-card" data-feature="Discussion Corner">
                     <span>💬</span>
                     <h3>Discussion Corner</h3>
@@ -290,6 +299,7 @@
                     <h3>Career Corner</h3>
                     <p>Explore careers and future opportunities.</p>
                 </button>
+
             </div>
         </section>
 
@@ -305,6 +315,7 @@
 
             <!-- SUBJECT LEARNING AREA -->
             <div id="subject-learning-area" style="display:none;">
+
                 <h3>Explore Topics</h3>
 
                 <div id="topic-list" class="topic-list"></div>
@@ -313,6 +324,7 @@
                     <h3>Choose a topic to begin</h3>
                     <p>Your learning materials will appear here.</p>
                 </div>
+
             </div>
 
         </section>
@@ -333,7 +345,9 @@
                 <h3>Add a Learning Topic</h3>
 
                 <form id="add-topic-form">
+
                     <label for="topic-subject">Select Subject</label>
+
                     <select id="topic-subject" required>
                         <option value="">Choose Subject</option>
                         <option value="Biology">Biology</option>
@@ -343,8 +357,7 @@
                     </select>
 
                     <label for="topic-title">Topic Title</label>
-                    <input type="text" id="topic-title"
-                        placeholder="Enter topic title" required>
+                    <input type="text" id="topic-title" placeholder="Enter topic title" required>
 
                     <label for="topic-content-input">Learning Content</label>
                     <textarea id="topic-content-input"
@@ -357,6 +370,7 @@
                     </label>
 
                     <button type="submit">Save Topic</button>
+
                 </form>
 
                 <div id="admin-message"></div>
@@ -371,7 +385,9 @@
                 <h3>Manage Assignments</h3>
 
                 <div class="admin-form">
+
                     <label for="assignment-subject">Subject</label>
+
                     <select id="assignment-subject">
                         <option value="">Choose Subject</option>
                         <option value="Biology">Biology</option>
@@ -399,6 +415,7 @@
                     <button type="button" id="save-assignment">
                         Save Assignment
                     </button>
+
                 </div>
 
                 <!-- EXISTING ASSIGNMENTS -->
