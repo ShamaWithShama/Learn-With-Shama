@@ -1,441 +1,247 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learn with Shama | Student Portal</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn with Shama — online academic support, study materials and learning guidance.">
+<title>Learn with Shama | Learn. Practice. Improve. Succeed.</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- PERMANENT HEADER -->
-    <header class="main-header">
-        <div class="brand">
+<!-- PUBLIC WEBSITE -->
+<div id="public-site">
+    <header class="main-header public-header">
+        <a class="brand" href="#welcome">
             <h2>Learn with Shama</h2>
             <p>Your journey to academic excellence</p>
+        </a>
+        <nav class="public-nav" aria-label="Main navigation">
+            <a href="#welcome">Home</a>
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#contact">Contact</a>
+            <a href="pricing.html">Pricing</a>
+        </nav>
+        <div class="public-actions">
+            <button type="button" class="button-outline" data-open-auth="login">Student Login</button>
+            <button type="button" class="button-gold" data-open-auth="register">Register</button>
         </div>
     </header>
 
-    <!-- REGISTRATION AND LOGIN -->
-    <section id="student-auth" class="auth-section">
-        <div class="auth-container">
-            <h2>Student Portal</h2>
-            <p>Join our learning community.</p>
-
-            <form id="register-form">
-                <h3>Create Your Account</h3>
-                <input type="text" id="student-name" placeholder="Full name" required>
-                <input type="email" id="register-email" placeholder="Email address" required>
-                <input type="password" id="register-password" placeholder="Create password" required>
-                <button type="submit">Create Account</button>
-            </form>
-
-            <p id="register-login-link">
-                Already have an account?
-                <button type="button" id="switchToLogin">Login here</button>
-            </p>
-
-            <form id="login-form" style="display:none;">
-                <h3>Welcome Back!</h3>
-                <input type="email" id="login-email" placeholder="Email address" required>
-                <input type="password" id="login-password" placeholder="Password" required>
-                <button type="submit">Login</button>
-            </form>
-
-            <p id="login-register-link" style="display:none;">
-                New student?
-                <button type="button" id="switchToRegister">Register here</button>
-            </p>
-        </div>
-    </section>
-
-    <!-- PUBLIC WELCOME PAGE -->
-    <section class="hero" id="welcome">
+    <section class="hero public-hero" id="welcome">
         <div class="hero-content">
             <p class="tagline">YOUR LEARNING JOURNEY STARTS HERE</p>
             <h1>Learn Better.<br>Achieve More.</h1>
-            <p>
-                Access quality study materials, practise questions,
-                complete assignments and develop your academic
-                potential with Learn with Shama.
-            </p>
+            <p>Quality online academic support, learning resources and practice to help you build understanding, confidence and stronger results.</p>
+            <div class="hero-actions">
+                <button type="button" class="button-gold" data-open-auth="register">Get Started</button>
+                <button type="button" class="button-light" data-open-auth="login">Student Login</button>
+            </div>
+            <p class="hero-note">Online learning support • Guided practice • Student-centred learning</p>
+        </div>
+        <div class="hero-side">
+            <div class="hero-mark">LS</div>
+            <p>Learn with purpose.<br>Achieve with confidence.</p>
         </div>
     </section>
 
-    <!-- STUDENT DASHBOARD -->
-    <main id="student-dashboard" style="display:none;">
-
-        <!-- DASHBOARD TOP -->
-        <div class="dashboard-top">
+    <section class="public-section about-section" id="about">
+        <div class="section-kicker">ABOUT LEARN WITH SHAMA</div>
+        <div class="public-two-column">
             <div>
-                <p class="tagline">STUDENT LEARNING CENTRE</p>
-                <h1 id="student-greeting">Welcome Back!</h1>
-                <p>Your learning journey continues here.</p>
+                <h2>A supportive space to learn and grow.</h2>
+                <p>Learn with Shama is an online learning platform created to help students strengthen their understanding, practise important skills and approach their studies with confidence.</p>
+                <p>Led by Nyaladzi Dagwi, also known as Shama, the platform brings together teaching experience, subject support and a practical approach to learning.</p>
             </div>
-
-            <div class="dashboard-account-actions">
-                <button type="button" id="admin-panel-button" style="display:none;">
-                    Admin Panel
-                </button>
-
-                <button type="button" id="logoutBtn" class="logout-btn">
-                    Logout
-                </button>
+            <div class="about-panel">
+                <p class="about-quote">“Every learner can make progress with the right guidance, consistent practice and a willingness to keep learning.”</p>
+                <p class="about-signature">Nyaladzi Dagwi | BEd, MSc</p>
             </div>
         </div>
+    </section>
 
-        <!-- DASHBOARD NAVIGATION -->
-        <nav class="dashboard-nav">
-            <button type="button" data-section="home">Home</button>
-            <button type="button" data-section="subjects">My Subjects</button>
-            <button type="button" data-section="learning-centre">Learning Centre</button>
-            <button type="button" data-section="ask-shama">Ask Shama</button>
-            <button type="button" data-section="explore-more">Explore More</button>
-        </nav>
+    <section class="public-section how-section" id="how-it-works">
+        <div class="section-kicker">HOW IT WORKS</div>
+        <h2>Learning support made simple.</h2>
+        <p class="section-intro">Get started in a few straightforward steps.</p>
+        <div class="steps-grid">
+            <article class="step-card"><span>01</span><h3>Create an account</h3><p>Register for access to your personal student learning space.</p></article>
+            <article class="step-card"><span>02</span><h3>Explore your learning</h3><p>Access available subjects, study materials, assignments and practice activities.</p></article>
+            <article class="step-card"><span>03</span><h3>Practise and improve</h3><p>Work through learning activities and build your confidence step by step.</p></article>
+        </div>
+    </section>
 
-        <!-- HOME -->
-        <section class="dashboard-section" id="home">
-
-            <section class="dashboard-welcome">
-                <div class="welcome-photo">
-                    <img
-                        src="https://drive.google.com/thumbnail?id=14NUKD3oseh4omKyNh4OkCh1R9bJQ6-8k&sz=w1000"
-                        alt="Nyaladzi Dagwi - Learn with Shama">
-                </div>
-
-                <div class="welcome-message">
-                    <p>WELCOME TO LEARN WITH SHAMA</p>
-                    <h2>Dumela!</h2>
-                    <p>
-                        I'm Nyaladzi Dagwi, also known as Shama,
-                        and I'm delighted to have you here.
-                        This is your learning space to explore ideas,
-                        strengthen your understanding and grow in confidence.
-                    </p>
-                    <p>
-                        Stay curious, keep practising and never be afraid
-                        to ask questions. Every step forward matters.
-                    </p>
-                    <h3>Let's learn, grow and succeed together!</h3>
-                    <p><strong>Dagwi | BEd, MSc</strong></p>
-                </div>
-            </section>
-
-            <!-- DAILY CHALLENGE -->
-            <section class="daily-challenge">
-                <div>
-                    <p>YOUR DAILY DOSE OF KNOWLEDGE</p>
-                    <h2>🌟 Daily Challenge</h2>
-                    <p>A little learning every day makes a big difference.</p>
-                </div>
-                <button type="button" data-feature="Daily Challenge">
-                    Take the Challenge
-                </button>
-            </section>
-
-            <!-- WORD OF THE DAY -->
-            <section class="word-of-the-day">
-                <p>📚 EXPAND YOUR VOCABULARY</p>
-                <h2>Word of the Day</h2>
-                <h3>Resilience</h3>
-                <p>
-                    The ability to recover from difficulties
-                    and keep going despite challenges.
-                </p>
-                <p>
-                    <strong>Example:</strong>
-                    Resilience helps students overcome academic challenges.
-                </p>
-            </section>
-
-            <!-- HEALTH TIPS -->
-            <section class="health-tips">
-                <p>💚 HEALTHY BODY, HEALTHY MIND</p>
-                <h2>Health Tips</h2>
-                <h3>Stay Hydrated</h3>
-                <p>
-                    Drink enough water throughout the day.
-                    Water helps regulate body temperature,
-                    transport nutrients and maintain concentration.
-                </p>
-                <p>
-                    <strong>Today's reminder:</strong>
-                    Keep your water bottle nearby!
-                </p>
-            </section>
-
-        </section>
-
-        <!-- SUBJECTS -->
-        <section class="dashboard-section" id="subjects">
-
-            <div class="section-heading">
-                <div>
-                    <h2>My Subjects</h2>
-                    <p>Choose a subject and start learning.</p>
-                </div>
+    <section class="public-section contact-section" id="contact">
+        <div class="contact-panel">
+            <div>
+                <div class="section-kicker">GET IN TOUCH</div>
+                <h2>Let's make learning count.</h2>
+                <p>Have a question about lessons, learning resources or available support? Get in touch with Learn with Shama.</p>
             </div>
-
-            <div class="subject-grid">
-
-                <button type="button" class="subject-card" data-feature="Biology">
-                    <span>🧬</span>
-                    <h3>Biology</h3>
-                    <p>Explore life and living organisms.</p>
-                </button>
-
-                <button type="button" class="subject-card" data-feature="Chemistry">
-                    <span>⚗️</span>
-                    <h3>Chemistry</h3>
-                    <p>Discover the world of matter.</p>
-                </button>
-
-                <button type="button" class="subject-card" data-feature="Mathematics">
-                    <span>📐</span>
-                    <h3>Mathematics</h3>
-                    <p>Build your problem-solving skills.</p>
-                </button>
-
-                <button type="button" class="subject-card" data-feature="Physical Education">
-                    <span>🏃</span>
-                    <h3>Physical Education</h3>
-                    <p>Understand the science of movement.</p>
-                </button>
-
+            <div class="contact-actions">
+                <button type="button" class="button-gold" data-open-auth="register">Join the Learning Centre</button>
+                <a class="contact-link" href="pricing.html">View learning prices →</a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- LEARNING CENTRE -->
-        <section class="dashboard-section" id="learning-centre">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Learning Centre</h2>
-                    <p>Everything you need for effective learning.</p>
-                </div>
-            </div>
-
-            <div class="feature-grid">
-
-                <button type="button" class="feature-card" data-feature="Study Materials">
-                    <span>📖</span>
-                    <h3>Study Materials</h3>
-                    <p>Access notes and learning resources.</p>
-                </button>
-
-                <button type="button" class="feature-card" data-feature="Assignments">
-                    <span>📝</span>
-                    <h3>Assignments</h3>
-                    <p>Complete and submit your schoolwork.</p>
-                </button>
-
-                <button type="button" class="feature-card" data-feature="Quiz Arena">
-                    <span>🎯</span>
-                    <h3>Quiz Arena</h3>
-                    <p>Challenge yourself with quizzes.</p>
-                </button>
-
-                <button type="button" class="feature-card" data-feature="Exam Practice">
-                    <span>📋</span>
-                    <h3>Exam Practice</h3>
-                    <p>Prepare for JCE and BGCSE examinations.</p>
-                </button>
-
-            </div>
-        </section>
-
-        <!-- ASK SHAMA -->
-        <section class="dashboard-section" id="ask-shama">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Ask Shama</h2>
-                    <p>Get help whenever you need guidance with your studies.</p>
-                </div>
-            </div>
-
-            <div class="feature-grid">
-                <button type="button" class="feature-card" data-feature="Ask Shama">
-                    <span>🤖</span>
-                    <h3>Ask Shama</h3>
-                    <p>Get help with challenging topics.</p>
-                </button>
-            </div>
-        </section>
-
-        <!-- EXPLORE MORE -->
-        <section class="dashboard-section" id="explore-more">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Explore More</h2>
-                    <p>Discover more ways to learn and grow.</p>
-                </div>
-            </div>
-
-            <div class="feature-grid">
-
-                <button type="button" class="feature-card" data-feature="Discussion Corner">
-                    <span>💬</span>
-                    <h3>Discussion Corner</h3>
-                    <p>Share ideas and discuss academic topics.</p>
-                </button>
-
-                <button type="button" class="feature-card" data-feature="Announcements">
-                    <span>📢</span>
-                    <h3>Announcements</h3>
-                    <p>Stay updated with learning news.</p>
-                </button>
-
-                <button type="button" class="feature-card" data-feature="Study Timer">
-                    <span>⏱️</span>
-                    <h3>Study Timer</h3>
-                    <p>Organise your study sessions.</p>
-                </button>
-
-                <button type="button" class="feature-card" data-feature="Career Corner">
-                    <span>💼</span>
-                    <h3>Career Corner</h3>
-                    <p>Explore careers and future opportunities.</p>
-                </button>
-
-            </div>
-        </section>
-
-        <!-- FEATURE DISPLAY -->
-        <section id="feature-view" class="feature-view" style="display:none;">
-
-            <button type="button" id="backToDashboard" class="back-btn">
-                ← Take Me Back
-            </button>
-
-            <h2 id="feature-title">Learning Space</h2>
-            <p id="feature-description">Welcome to your learning space.</p>
-
-            <!-- SUBJECT LEARNING AREA -->
-            <div id="subject-learning-area" style="display:none;">
-
-                <h3>Explore Topics</h3>
-
-                <div id="topic-list" class="topic-list"></div>
-
-                <div id="topic-content" class="topic-content">
-                    <h3>Choose a topic to begin</h3>
-                    <p>Your learning materials will appear here.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- STANDALONE ADMIN PANEL -->
-        <section id="admin-panel" style="display:none;">
-
-            <button type="button" id="back-from-admin" class="back-btn">
-                ← Take Me Back
-            </button>
-
-            <h2>Learn with Shama — Admin Panel</h2>
-            <p>Manage your learning platform.</p>
-
-            <div class="admin-container">
-
-                <!-- ADD A LEARNING TOPIC -->
-                <h3>Add a Learning Topic</h3>
-
-                <form id="add-topic-form">
-
-                    <label for="topic-subject">Select Subject</label>
-
-                    <select id="topic-subject" required>
-                        <option value="">Choose Subject</option>
-                        <option value="Biology">Biology</option>
-                        <option value="Chemistry">Chemistry</option>
-                        <option value="Mathematics">Mathematics</option>
-                        <option value="Physical Education">Physical Education</option>
-                    </select>
-
-                    <label for="topic-title">Topic Title</label>
-                    <input type="text" id="topic-title" placeholder="Enter topic title" required>
-
-                    <label for="topic-content-input">Learning Content</label>
-                    <textarea id="topic-content-input"
-                        placeholder="Write your lesson content here..."
-                        rows="8" required></textarea>
-
-                    <label>
-                        <input type="checkbox" id="topic-published">
-                        Publish immediately
-                    </label>
-
-                    <button type="submit">Save Topic</button>
-
-                </form>
-
-                <div id="admin-message"></div>
-
-                <!-- MANAGE EXISTING TOPICS -->
-                <h3>Manage Existing Topics</h3>
-                <div id="admin-topic-list"></div>
-
-                <hr>
-
-                <!-- MANAGE ASSIGNMENTS -->
-                <h3>Manage Assignments</h3>
-
-                <div class="admin-form">
-
-                    <label for="assignment-subject">Subject</label>
-
-                    <select id="assignment-subject">
-                        <option value="">Choose Subject</option>
-                        <option value="Biology">Biology</option>
-                        <option value="Chemistry">Chemistry</option>
-                        <option value="Mathematics">Mathematics</option>
-                        <option value="Physical Education">Physical Education</option>
-                    </select>
-
-                    <label for="assignment-title">Assignment Title</label>
-                    <input type="text" id="assignment-title"
-                        placeholder="Enter assignment title">
-
-                    <label for="assignment-instructions">Instructions</label>
-                    <textarea id="assignment-instructions"
-                        placeholder="Enter assignment instructions"></textarea>
-
-                    <label for="assignment-deadline">Deadline</label>
-                    <input type="datetime-local" id="assignment-deadline">
-
-                    <label>
-                        <input type="checkbox" id="assignment-published">
-                        Publish immediately
-                    </label>
-
-                    <button type="button" id="save-assignment">
-                        Save Assignment
-                    </button>
-
-                </div>
-
-                <!-- EXISTING ASSIGNMENTS -->
-                <h3>Existing Assignments</h3>
-                <div id="admin-assignment-list"></div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
+    <footer class="public-footer">
         <p>© 2027 Learn with Shama. All rights reserved.</p>
-        <p>Learn with purpose. Achieve with confidence.</p>
+        <p>Learn. Practice. Improve. Succeed.</p>
     </footer>
+</div>
 
-    <!-- SUPABASE -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js"></script>
+<!-- AUTHENTICATION SCREEN: hidden until Login/Register is selected -->
+<section id="student-auth" class="auth-section" style="display:none;">
+    <div class="auth-container">
+        <button type="button" id="back-to-public" class="auth-back">← Back to website</button>
+        <p class="auth-brand">LEARN WITH SHAMA</p>
+        <h2>Student Portal</h2>
+        <p>Join our learning community.</p>
 
+        <form id="register-form">
+            <h3>Create Your Account</h3>
+            <input type="text" id="student-name" placeholder="Full name" autocomplete="name" required>
+            <input type="email" id="register-email" placeholder="Email address" autocomplete="email" required>
+            <input type="password" id="register-password" placeholder="Create password" autocomplete="new-password" required>
+            <button type="submit">Create Account</button>
+        </form>
+        <p id="register-login-link">Already have an account? <button type="button" id="switchToLogin" class="text-button">Login here</button></p>
+
+        <form id="login-form" style="display:none;">
+            <h3>Welcome Back!</h3>
+            <input type="email" id="login-email" placeholder="Email address" autocomplete="email" required>
+            <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p id="login-register-link" style="display:none;">New student? <button type="button" id="switchToRegister" class="text-button">Register here</button></p>
+    </div>
+</section>
+
+<!-- STUDENT DASHBOARD -->
+<main id="student-dashboard" style="display:none;">
+    <div class="dashboard-top">
+        <div>
+            <p class="tagline">STUDENT LEARNING CENTRE</p>
+            <h1 id="student-greeting">Welcome Back!</h1>
+            <p>Your learning journey continues here.</p>
+        </div>
+        <div class="dashboard-account-actions">
+            <button type="button" id="admin-panel-button" style="display:none;">Admin Panel</button>
+            <button type="button" id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </div>
+
+    <nav class="dashboard-nav">
+        <button type="button" data-section="home">Home</button>
+        <button type="button" data-section="subjects">My Subjects</button>
+        <button type="button" data-section="learning-centre">Learning Centre</button>
+        <button type="button" data-section="ask-shama">Ask Shama</button>
+        <button type="button" data-section="explore-more">Explore More</button>
+    </nav>
+
+    <section class="dashboard-section" id="home">
+        <section class="dashboard-welcome">
+            <div class="welcome-photo"><img src="https://drive.google.com/thumbnail?id=14NUKD3oseh4omKyNh4OkCh1R9bJQ6-8k&sz=w1000" alt="Nyaladzi Dagwi - Learn with Shama"></div>
+            <div class="welcome-message">
+                <p>WELCOME TO LEARN WITH SHAMA</p>
+                <h2>Dumela!</h2>
+                <p>I'm Nyaladzi Dagwi, also known as Shama, and I'm delighted to have you here. This is your learning space to explore ideas, strengthen your understanding and grow in confidence.</p>
+                <p>Stay curious, keep practising and never be afraid to ask questions. Every step forward matters.</p>
+                <h3>Let's learn, grow and succeed together!</h3>
+                <p><strong>Dagwi | BEd, MSc</strong></p>
+            </div>
+        </section>
+        <section class="daily-challenge"><div><p>YOUR DAILY DOSE OF KNOWLEDGE</p><h2>🌟 Daily Challenge</h2><p>A little learning every day makes a big difference.</p></div><button type="button" data-feature="Daily Challenge">Take the Challenge</button></section>
+        <section class="word-of-the-day"><p>📚 EXPAND YOUR VOCABULARY</p><h2>Word of the Day</h2><h3>Resilience</h3><p>The ability to recover from difficulties and keep going despite challenges.</p><p><strong>Example:</strong> Resilience helps students overcome academic challenges.</p></section>
+        <section class="health-tips"><p>💚 HEALTHY BODY, HEALTHY MIND</p><h2>Health Tips</h2><h3>Stay Hydrated</h3><p>Drink enough water throughout the day. Water helps regulate body temperature, transport nutrients and maintain concentration.</p><p><strong>Today's reminder:</strong> Keep your water bottle nearby!</p></section>
+    </section>
+
+    <section class="dashboard-section" id="subjects">
+        <div class="section-heading"><div><h2>My Subjects</h2><p>Choose a subject and start learning.</p></div></div>
+        <div class="subject-grid">
+            <button type="button" class="subject-card" data-feature="Biology"><span>🧬</span><h3>Biology</h3><p>Explore life and living organisms.</p></button>
+            <button type="button" class="subject-card" data-feature="Chemistry"><span>⚗️</span><h3>Chemistry</h3><p>Discover the world of matter.</p></button>
+            <button type="button" class="subject-card" data-feature="Mathematics"><span>📐</span><h3>Mathematics</h3><p>Build your problem-solving skills.</p></button>
+            <button type="button" class="subject-card" data-feature="Physical Education"><span>🏃</span><h3>Physical Education</h3><p>Understand the science of movement.</p></button>
+        </div>
+    </section>
+
+    <section class="dashboard-section" id="learning-centre">
+        <div class="section-heading"><div><h2>Learning Centre</h2><p>Everything you need for effective learning.</p></div></div>
+        <div class="feature-grid">
+            <button type="button" class="feature-card" data-feature="Study Materials"><span>📖</span><h3>Study Materials</h3><p>Access notes and learning resources.</p></button>
+            <button type="button" class="feature-card" data-feature="Assignments"><span>📝</span><h3>Assignments</h3><p>Complete and submit your schoolwork.</p></button>
+            <button type="button" class="feature-card" data-feature="Quiz Arena"><span>🎯</span><h3>Quiz Arena</h3><p>Challenge yourself with quizzes.</p></button>
+            <button type="button" class="feature-card" data-feature="Exam Practice"><span>📋</span><h3>Exam Practice</h3><p>Prepare for JCE and BGCSE examinations.</p></button>
+        </div>
+    </section>
+
+    <section class="dashboard-section" id="ask-shama">
+        <div class="section-heading"><div><h2>Ask Shama</h2><p>Get help whenever you need guidance with your studies.</p></div></div>
+        <div class="feature-grid"><button type="button" class="feature-card" data-feature="Ask Shama"><span>🤖</span><h3>Ask Shama</h3><p>Get help with challenging topics.</p></button></div>
+    </section>
+
+    <section class="dashboard-section" id="explore-more">
+        <div class="section-heading"><div><h2>Explore More</h2><p>Discover more ways to learn and grow.</p></div></div>
+        <div class="feature-grid">
+            <button type="button" class="feature-card" data-feature="Discussion Corner"><span>💬</span><h3>Discussion Corner</h3><p>Share ideas and discuss academic topics.</p></button>
+            <button type="button" class="feature-card" data-feature="Announcements"><span>📢</span><h3>Announcements</h3><p>Stay updated with learning news.</p></button>
+            <button type="button" class="feature-card" data-feature="Study Timer"><span>⏱️</span><h3>Study Timer</h3><p>Organise your study sessions.</p></button>
+            <button type="button" class="feature-card" data-feature="Career Corner"><span>💼</span><h3>Career Corner</h3><p>Explore careers and future opportunities.</p></button>
+        </div>
+    </section>
+
+    <section id="feature-view" class="feature-view" style="display:none;">
+        <button type="button" id="backToDashboard" class="back-btn">← Take Me Back</button>
+        <h2 id="feature-title">Learning Space</h2>
+        <p id="feature-description">Welcome to your learning space.</p>
+        <div id="subject-learning-area" style="display:none;">
+            <h3>Explore Topics</h3>
+            <div id="topic-list" class="topic-list"></div>
+            <div id="topic-content" class="topic-content"><h3>Choose a topic to begin</h3><p>Your learning materials will appear here.</p></div>
+        </div>
+    </section>
+
+    <section id="admin-panel" style="display:none;">
+        <button type="button" id="back-from-admin" class="back-btn">← Take Me Back</button>
+        <h2>Learn with Shama — Admin Panel</h2>
+        <p>Manage your learning platform.</p>
+        <div class="admin-container">
+            <h3>Add a Learning Topic</h3>
+            <form id="add-topic-form">
+                <label for="topic-subject">Select Subject</label>
+                <select id="topic-subject" required><option value="">Choose Subject</option><option>Biology</option><option>Chemistry</option><option>Mathematics</option><option>Physical Education</option></select>
+                <label for="topic-title">Topic Title</label><input type="text" id="topic-title" placeholder="Enter topic title" required>
+                <label for="topic-content-input">Learning Content</label><textarea id="topic-content-input" placeholder="Write your lesson content here..." rows="8" required></textarea>
+                <label class="checkbox-label"><input type="checkbox" id="topic-published"> Publish immediately</label>
+                <button type="submit">Save Topic</button>
+            </form>
+            <div id="admin-message" role="status"></div>
+            <h3>Manage Existing Topics</h3><div id="admin-topic-list"></div>
+            <hr>
+            <h3>Manage Assignments</h3>
+            <div class="admin-form">
+                <label for="assignment-subject">Subject</label>
+                <select id="assignment-subject"><option value="">Choose Subject</option><option>Biology</option><option>Chemistry</option><option>Mathematics</option><option>Physical Education</option></select>
+                <label for="assignment-title">Assignment Title</label><input type="text" id="assignment-title" placeholder="Enter assignment title">
+                <label for="assignment-instructions">Instructions</label><textarea id="assignment-instructions" placeholder="Enter assignment instructions"></textarea>
+                <label for="assignment-deadline">Deadline</label><input type="datetime-local" id="assignment-deadline">
+                <label class="checkbox-label"><input type="checkbox" id="assignment-published"> Publish immediately</label>
+                <button type="button" id="save-assignment">Save Assignment</button>
+            </div>
+            <h3>Existing Assignments</h3><div id="admin-assignment-list"></div>
+        </div>
+    </section>
+</main>
+
+<footer id="dashboard-footer" class="dashboard-footer" style="display:none;">
+    <p>© 2027 Learn with Shama. All rights reserved.</p>
+    <p>Learn with purpose. Achieve with confidence.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 </body>
 </html>
