@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore career opportunities and advertising opportunities with Learn with Shama.">
+
+    <title>Opportunities | Learn with Shama</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .opportunities-page {
+            background: #F8F9FA;
+            min-height: 100vh;
+            color: #2B2D42;
+        }
+
+        .opp-header {
+            background: #1B365D;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .opp-brand {
+            color: white;
+            text-decoration: none;
+        }
+
+        .opp-brand h2 {
+            font-size: 23px;
+        }
+
+        .opp-brand p {
+            font-size: 12px;
+            color: #E1E8F0;
+        }
+
+        .opp-header a.back-home {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .opp-hero {
+            background: linear-gradient(135deg, #1B365D, #2B2D42);
+            color: white;
+            text-align: center;
+            padding: 75px 20px 90px;
+        }
+
+        .opp-hero .eyebrow {
+            color: #E09F3E;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .opp-hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            margin: 18px 0;
+        }
+
+        .opp-hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #E1E8F0;
+        }
+
+        .opp-container {
+            width: min(1100px, 90%);
+            margin: -35px auto 0;
+            position: relative;
+            padding-bottom: 70px;
+        }
+
+        .opp-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .opp-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .opp-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .opp-card-content {
+            padding: 28px;
+        }
+
+        .opp-card h2 {
+            color: #1B365D;
+            margin-bottom: 12px;
+            font-size: 25px;
+        }
+
+        .opp-card p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .opp-card ul {
+            padding-left: 20px;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .opp-btn {
+            display: inline-block;
+            background: #E09F3E;
+            color: #1B365D;
+            text-decoration: none;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .opp-btn:hover {
+            background: #c98b31;
+            transform: translateY(-2px);
+        }
+
+        .opp-info {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            margin-top: 35px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+        }
+
+        .opp-info h2 {
+            color: #1B365D;
+            margin-bottom: 12px;
+        }
+
+        .opp-info p {
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .opp-footer {
+            background: #1B365D;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .opp-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .opp-hero {
+                padding: 55px 20px 75px;
+            }
+
+            .opp-card img {
+                height: 200px;
+            }
+
+            .opp-card-content {
+                padding: 23px;
+            }
+
+            .opp-info {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="opportunities-page">
+
+    <!-- HEADER -->
+    <header class="opp-header">
+
+        <a href="index.html" class="opp-brand">
+            <h2>Learn with Shama</h2>
+            <p>Learn. Practice. Improve. Succeed.</p>
+        </a>
+
+        <a href="index.html" class="back-home">
+            ← Back to Homepage
+        </a>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="opp-hero">
+
+        <p class="eyebrow">GROW WITH US</p>
+
+        <h1>Opportunities</h1>
+
+        <p>
+            Discover new possibilities with Learn with Shama.
+            Whether you are looking to build your career or promote
+            your organisation, we welcome opportunities to grow together.
+        </p>
+
+    </section>
+
+
+    <!-- OPPORTUNITY CARDS -->
+    <main class="opp-container">
+
+        <section class="opp-cards">
+
+            <!-- CAREERS -->
+            <article class="opp-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80"
+                    alt="Teacher supporting learners in a classroom"
+                >
+
+                <div class="opp-card-content">
+
+                    <h2>Careers</h2>
+
+                    <p>
+                        Are you passionate about education and helping
+                        learners succeed? We welcome talented and
+                        committed individuals who would like to grow
+                        with Learn with Shama.
+                    </p>
+
+                    <strong>Areas of interest include:</strong>
+
+                    <ul>
+                        <li>Biology Tutors</li>
+                        <li>Chemistry Tutors</li>
+                        <li>Mathematics Tutors</li>
+                        <li>Physical Education Tutors</li>
+                        <li>Academic Mentors</li>
+                        <li>Administrative Support</li>
+                    </ul>
+
+                    <a href="#careers" class="opp-btn">
+                        Explore Careers
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- ADVERTISE -->
+            <article class="opp-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80"
+                    alt="Digital business advertising and marketing workspace"
+                >
+
+                <div class="opp-card-content">
+
+                    <h2>Advertise With Us</h2>
+
+                    <p>
+                        Connect your organisation, products or services
+                        with an audience interested in education,
+                        learning and personal development.
+                    </p>
+
+                    <strong>Advertising opportunities include:</strong>
+
+                    <ul>
+                        <li>Educational products and services</li>
+                        <li>Scholarships and training programmes</li>
+                        <li>Workshops and academic events</li>
+                        <li>Relevant business promotions</li>
+                        <li>Learning resources and initiatives</li>
+                    </ul>
+
+                    <a href="#advertise" class="opp-btn">
+                        Advertising Enquiries
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- CAREERS INFORMATION -->
+        <section class="opp-info" id="careers">
+
+            <h2>Build Your Career With Us</h2>
+
+            <p>
+                We are interested in connecting with qualified,
+                responsible and enthusiastic individuals who share
+                our commitment to quality education.
+                Keep an eye on this section for vacancies and
+                recruitment announcements.
+            </p>
+
+            <p style="margin-top: 15px;">
+                <strong>Interested in joining our team?</strong>
+                Contact us at
+                <a href="mailto:dagwishama@gmail.com">
+                    dagwishama@gmail.com
+                </a>
+                to express your interest.
+            </p>
+
+        </section>
+
+
+        <!-- ADVERTISING INFORMATION -->
+        <section class="opp-info" id="advertise">
+
+            <h2>Promote Your Organisation</h2>
+
+            <p>
+                We welcome advertising enquiries from organisations,
+                educational institutions and businesses whose
+                products or services are relevant to our audience.
+            </p>
+
+            <p style="margin-top: 15px;">
+                <strong>Interested in advertising?</strong>
+                Contact us at
+                <a href="mailto:dagwishama@gmail.com">
+                    dagwishama@gmail.com
+                </a>
+                or through WhatsApp.
+            </p>
+
+            <a
+                href="https://wa.me/26771678805?text=Hello%20Learn%20with%20Shama%2C%20I%20am%20interested%20in%20advertising."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="opp-btn"
+                style="margin-top: 20px;"
+            >
+                Enquire on WhatsApp
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="opp-footer">
+
+        <p>
+            © 2026 Learn with Shama. All rights reserved.
+        </p>
+
+        <p>Learn. Practice. Improve. Succeed.</p>
+
+    </footer>
+
+</div>
+
+</body>
+</html>
