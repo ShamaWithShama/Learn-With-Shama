@@ -1276,50 +1276,56 @@ if (document.getElementById("student-dashboard")) {
 
     // SUBMIT AND MARK ANSWER
 
-    submitButton.addEventListener("click", function () {
+    submitButton.addEventListener("click", function (event) {
 
-        const selectedAnswer = optionsElement.querySelector(
-            'input[name="dailyChallengeAnswer"]:checked'
-        );
+    event.preventDefault();
 
-        if (!selectedAnswer) {
+    const selectedAnswer = optionsElement.querySelector(
+        'input[name="dailyChallengeAnswer"]:checked'
+    );
 
-            feedbackElement.textContent = "Please select an answer first.";
-            feedbackElement.className = "challenge-feedback incorrect";
+    if (!selectedAnswer) {
 
-            return;
-        }
+        feedbackElement.textContent =
+            "Please select an answer first.";
 
-        const answer = Number(selectedAnswer.value);
+        feedbackElement.className =
+            "challenge-feedback incorrect";
 
-        const isCorrect = answer === dailyQuestion.answer;
+        return;
+    }
 
-        if (isCorrect) {
+    const answer = Number(selectedAnswer.value);
 
-            feedbackElement.textContent =
-                "Correct! " + dailyQuestion.explanation;
+    const isCorrect = answer === dailyQuestion.answer;
 
-            feedbackElement.className = "challenge-feedback correct";
+    if (isCorrect) {
 
-        } else {
+        feedbackElement.textContent =
+            "Correct! " + dailyQuestion.explanation;
 
-            feedbackElement.textContent =
-                "Not quite! The correct answer is " +
-                dailyQuestion.options[dailyQuestion.answer] +
-                ". " + dailyQuestion.explanation;
+        feedbackElement.className =
+            "challenge-feedback correct";
 
-            feedbackElement.className = "challenge-feedback incorrect";
+    } else {
 
-        }
+        feedbackElement.textContent =
+            "Not quite! The correct answer is " +
+            dailyQuestion.options[dailyQuestion.answer] +
+            ". " + dailyQuestion.explanation;
 
-        // Prevent multiple submissions for the same displayed question.
-        submitButton.disabled = true;
+        feedbackElement.className =
+            "challenge-feedback incorrect";
 
-        optionsElement.querySelectorAll("input").forEach(input => {
-            input.disabled = true;
-        });
+    }
 
+    submitButton.disabled = true;
+
+    optionsElement.querySelectorAll("input").forEach(input => {
+        input.disabled = true;
     });
+
+});
 
     // TAKE THE CHALLENGE BUTTON
 
