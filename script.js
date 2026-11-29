@@ -1114,3 +1114,238 @@ if (document.getElementById("student-dashboard")) {
     console.log("Learn with Shama student portal connected!");
 
 }
+
+// =====================================
+// LEARN WITH SHAMA — DAILY CHALLENGE
+// PUBLIC HOMEPAGE
+// =====================================
+
+(function () {
+
+    const subjectElement = document.getElementById("challengeSubject");
+    const questionElement = document.getElementById("challengeQuestion");
+    const optionsElement = document.getElementById("challengeOptions");
+    const submitButton = document.getElementById("submitDailyChallenge");
+    const feedbackElement = document.getElementById("challengeFeedback");
+
+    if (
+        !subjectElement ||
+        !questionElement ||
+        !optionsElement ||
+        !submitButton ||
+        !feedbackElement
+    ) {
+        return;
+    }
+
+    // QUESTION BANK
+
+    const questions = {
+
+        "Biology": [
+            {
+                question: "Which organ pumps blood around the human body?",
+                options: ["Lungs", "Heart", "Kidneys", "Liver"],
+                answer: 1,
+                explanation: "The heart pumps blood around the body through the circulatory system."
+            },
+            {
+                question: "What is the basic structural and functional unit of life?",
+                options: ["Tissue", "Organ", "Cell", "System"],
+                answer: 2,
+                explanation: "The cell is the basic structural and functional unit of living organisms."
+            }
+        ],
+
+        "Chemistry": [
+            {
+                question: "What is the chemical symbol for oxygen?",
+                options: ["Ox", "O", "Og", "Oy"],
+                answer: 1,
+                explanation: "O is the chemical symbol for oxygen."
+            },
+            {
+                question: "What is the pH of a neutral solution at room temperature?",
+                options: ["2", "5", "7", "10"],
+                answer: 2,
+                explanation: "A neutral solution has a pH of 7 at room temperature."
+            }
+        ],
+
+        "Mathematics": [
+            {
+                question: "What is 15 × 4?",
+                options: ["45", "50", "60", "65"],
+                answer: 2,
+                explanation: "15 multiplied by 4 equals 60."
+            },
+            {
+                question: "What is the square root of 144?",
+                options: ["10", "11", "12", "14"],
+                answer: 2,
+                explanation: "12 × 12 = 144, so the square root is 12."
+            }
+        ],
+
+        "Physical Education": [
+            {
+                question: "Which component of fitness measures the ability of the heart and lungs to supply oxygen during exercise?",
+                options: [
+                    "Flexibility",
+                    "Cardiorespiratory endurance",
+                    "Muscular strength",
+                    "Speed"
+                ],
+                answer: 1,
+                explanation: "Cardiorespiratory endurance is the ability of the heart and lungs to support sustained physical activity."
+            },
+            {
+                question: "Which activity mainly improves flexibility?",
+                options: [
+                    "Stretching",
+                    "Sprinting",
+                    "Weightlifting",
+                    "Long-distance running"
+                ],
+                answer: 0,
+                explanation: "Stretching helps improve the range of movement around joints."
+            }
+        ]
+
+    };
+
+    // SELECT ONE QUESTION FOR EACH DAY
+
+    const today = new Date();
+    const dateKey = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    const dayNumber = Math.floor(
+        new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate()
+        ).getTime() / 86400000
+    );
+
+    const subjects = Object.keys(questions);
+
+    const subjectIndex = dayNumber % subjects.length;
+    const selectedSubject = subjects[subjectIndex];
+
+    const questionList = questions[selectedSubject];
+
+    const questionIndex =
+        Math.floor(dayNumber / subjects.length) % questionList.length;
+
+    const dailyQuestion = questionList[questionIndex];
+
+    // DISPLAY TODAY'S QUESTION
+
+    subjectElement.textContent = selectedSubject + " | Daily Challenge";
+
+    questionElement.textContent = dailyQuestion.question;
+
+    optionsElement.innerHTML = "";
+
+    dailyQuestion.options.forEach((option, index) => {
+
+        const label = document.createElement("label");
+        label.className = "challenge-option";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "dailyChallengeAnswer";
+        radio.value = index;
+
+        const text = document.createElement("span");
+        text.textContent = option;
+
+        label.appendChild(radio);
+        label.appendChild(text);
+
+        optionsElement.appendChild(label);
+
+    });
+
+    feedbackElement.textContent = "";
+    submitButton.disabled = false;
+
+    // SUBMIT AND MARK ANSWER
+
+    submitButton.addEventListener("click", function () {
+
+        const selectedAnswer = optionsElement.querySelector(
+            'input[name="dailyChallengeAnswer"]:checked'
+        );
+
+        if (!selectedAnswer) {
+
+            feedbackElement.textContent = "Please select an answer first.";
+            feedbackElement.className = "challenge-feedback incorrect";
+
+            return;
+        }
+
+        const answer = Number(selectedAnswer.value);
+
+        const isCorrect = answer === dailyQuestion.answer;
+
+        if (isCorrect) {
+
+            feedbackElement.textContent =
+                "Correct! " + dailyQuestion.explanation;
+
+            feedbackElement.className = "challenge-feedback correct";
+
+        } else {
+
+            feedbackElement.textContent =
+                "Not quite! The correct answer is " +
+                dailyQuestion.options[dailyQuestion.answer] +
+                ". " + dailyQuestion.explanation;
+
+            feedbackElement.className = "challenge-feedback incorrect";
+
+        }
+
+        // Prevent multiple submissions for the same displayed question.
+        submitButton.disabled = true;
+
+        optionsElement.querySelectorAll("input").forEach(input => {
+            input.disabled = true;
+        });
+
+    });
+
+    // TAKE THE CHALLENGE BUTTON
+
+    const takeChallengeButton = document.querySelector(
+        '#public-site [data-feature="Daily Challenge"]'
+    );
+
+    if (takeChallengeButton) {
+
+        takeChallengeButton.addEventListener("click", function () {
+
+            const challengeCard = document.querySelector(".daily-question-card");
+
+            if (challengeCard) {
+
+                challengeCard.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+        });
+
+    }
+
+    console.log("Learn with Shama Daily Challenge loaded:", dateKey);
+
+})();
